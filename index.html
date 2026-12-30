@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم أحمد الوزاني | سمك طازج ومشاوي على الفحم في الفنيدق</title>
+    <meta name="description" content="مطعم أحمد الوزاني في الفنيدق (RJPV+732). سمك فوق الفحم، كباب وزاني خاص، ومأكولات متنوعة. مفتوح يومياً حتى الساعة 2:00 صباحاً. جلوس داخلي، سفري، وخدمة التوصيل.">
+
+    <!-- Google Fonts: Amiri (Classic Heritage Arabic Serif) & IBM Plex Sans Arabic (Refined Editorial Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Amiri', 'Georgia', 'serif'],
+                        sans: ['IBM Plex Sans Arabic', 'sans-serif'],
+                    },
+                    colors: {
+                        linen: '#F4EFE6',
+                        paper: '#EBE4D8',
+                        ink: '#1C1917',
+                        terracotta: '#9A3412',
+                        terracottaDark: '#7C2D12',
+                        olive: '#4A5548',
+                        hairline: '#DCD3C5',
+                        stoneMuted: '#685F55',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Editorial Styling */
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #F4EFE6;
+            color: #1C1917;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle Tactile Paper Grain Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .font-editorial {
+            font-family: 'Amiri', Georgia, serif;
+        }
+
+        /* Print-style dotted leader line for menu items */
+        .dotted-leader {
+            flex: 1;
+            border-bottom: 1px dotted #B8AE9F;
+            margin: 0 10px;
+            position: relative;
+            top: -5px;
+        }
+
+        /* 1. Interactive 3D Perspective Tilt & Sheen */
+        .tilt-3d-wrapper {
+            perspective: 1100px;
+        }
+        .tilt-3d-card {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .tilt-3d-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 248, 235, 0.26) 0%, rgba(255, 248, 235, 0) 62%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .tilt-3d-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Vintage Stamp Animation */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .stamp-ring {
+            animation: slowSpin 26s linear infinite;
+        }
+
+        /* Floating gentle inset animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(var(--base-rot, -3deg)); }
+            50% { transform: translateY(-7px) rotate(var(--base-rot, -3deg)); }
+        }
+        .float-inset {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .float-inset-delayed {
+            animation: floatSlow 7s ease-in-out 1.5s infinite;
+        }
+
+        /* 2. Subtle 3D Layered Hover on Print Menu Items */
+        .menu-item-3d {
+            position: relative;
+            padding: 12px;
+            border-radius: 2px;
+            border: 1px solid transparent;
+            border-bottom: 1px solid #DCD3C5;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease;
+            will-change: transform;
+        }
+        .menu-item-3d:hover {
+            transform: translateY(-3px);
+            background-color: rgba(235, 228, 216, 0.65);
+            border-color: #DCD3C5;
+            border-right: 3px solid #9A3412;
+            box-shadow: 0 12px 26px -14px rgba(28, 25, 23, 0.18);
+        }
+
+        /* 3. Scroll-Reveal Staggered Animations */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Expanding RTL Hairline Divider */
+        .hairline-reveal {
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hairline-reveal.is-visible {
+            transform: scaleX(1);
+        }
+
+        /* 4. Ambient Charcoal Warmth Ember Particles */
+        .ember-field {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .ember {
+            position: absolute;
+            bottom: -10px;
+            width: 3px;
+            height: 3px;
+            border-radius: 9999px;
+            background: rgba(234, 88, 12, 0.65);
+            box-shadow: 0 0 10px 2px rgba(234, 88, 12, 0.35);
+            animation: driftEmber var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+            opacity: 0;
+        }
+        @keyframes driftEmber {
+            0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.25; }
+            100% { transform: translateY(-280px) translateX(var(--drift, 20px)) scale(0.4); opacity: 0; }
+        }
+
+        /* 5. Sliding Editorial Tab Indicator & Gallery Pills */
+        .editorial-tab {
+            position: relative;
+            color: #685F55;
+            transition: color 0.25s ease;
+        }
+        .editorial-tab.active,
+        .editorial-tab:hover {
+            color: #1C1917;
+        }
+        #tab-sliding-indicator {
+            position: absolute;
+            bottom: -1px;
+            height: 2px;
+            background-color: #9A3412;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        /* Cart badge pop animation */
+        @keyframes cartPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.32); }
+            70% { transform: scale(0.92); }
+            100% { transform: scale(1); }
+        }
+        .cart-pop {
+            animation: cartPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Custom refined scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C9BFAE;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9A3412;
+        }
+
+        /* Lightbox Animation */
+        .lightbox-open {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+
+        /* 6. Respect Reduced Motion Preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-item,
+            .hairline-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .tilt-3d-card,
+            .menu-item-3d,
+            .stamp-ring,
+            .float-inset,
+            .float-inset-delayed,
+            .ember {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-linen">
+
+    <!-- ==================== 1. MINIMAL EDITORIAL TOP BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-linen/95 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <a href="#home" class="flex items-baseline gap-3 group">
+                <span class="font-editorial text-2xl sm:text-3xl font-bold text-ink tracking-tight group-hover:text-terracotta transition-colors">
+                    مطعم أحمد الوزاني
+                </span>
+                <span class="hidden sm:inline-block text-[11px] font-medium text-stoneMuted tracking-widest border-r border-hairline pr-3">
+                    الفنيدق
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stoneMuted">
+                <a href="#menu" class="hover:text-ink transition-colors">القائمة</a>
+                <a href="#gallery" class="hover:text-ink transition-colors">معرض الصور</a>
+                <a href="#why-us" class="hover:text-ink transition-colors">عن المطعم</a>
+                <a href="#contact" class="hover:text-ink transition-colors">الموقع والتواصل</a>
+            </nav>
+
+            <!-- Cart Indicator Button & Mobile Menu Toggle -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <a href="tel:0662049159" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-stoneMuted hover:text-terracotta transition-colors" dir="ltr">
+                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                    <span>06 62 04 91 59</span>
+                </a>
+                <button onclick="toggleCart()" class="flex items-center gap-2.5 px-3.5 py-2 border border-ink/25 hover:border-terracotta text-ink hover:text-terracotta transition-colors text-xs sm:text-sm font-medium bg-paper/40" aria-label="سلة الطلب">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">الطلب</span>
+                    <span id="nav-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 bg-terracotta text-linen text-[11px] font-bold">0</span>
+                </button>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 text-ink hover:text-terracotta transition-colors" aria-label="القائمة الرئيسية">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-linen px-5 py-4 space-y-3 text-sm font-medium">
+            <a href="#menu" onclick="toggleMobileMenu()" class="block py-1.5 text-ink hover:text-terracotta">القائمة الرقمية</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block py-1.5 text-ink hover:text-terracotta">معرض الصور والأجواء</a>
+            <a href="#why-us" onclick="toggleMobileMenu()" class="block py-1.5 text-ink hover:text-terracotta">لماذا يختارنا الزوار</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 text-ink hover:text-terracotta">الموقع والتواصل</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. STUNNING HIGH-IMPACT HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden border-b border-hairline">
+        <!-- Subtle Warm Ambient Background Accent -->
+        <div class="absolute inset-0 pointer-events-none opacity-40" style="background: radial-gradient(ellipse at 15% 40%, rgba(154,52,18,0.08), transparent 55%), radial-gradient(ellipse at 85% 20%, rgba(74,85,72,0.06), transparent 50%);"></div>
+
+        <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-16 lg:pt-14 lg:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Right Column: Editorial Headline, Stamp & Trust Badges -->
+                <div class="lg:col-span-5 space-y-7 reveal-item is-visible">
+                    <!-- Location & Open Status Tag -->
+                    <div class="inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 bg-paper border border-hairline text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-olive animate-pulse"></span>
+                        <span class="text-olive font-semibold">مفتوح يومياً حتى 2:00 ص</span>
+                        <span class="text-hairline">|</span>
+                        <span class="text-terracotta" dir="ltr">RJPV+732, الفنيدق</span>
+                    </div>
+
+                    <h1 class="font-editorial text-4xl sm:text-5xl xl:text-[3.75rem] font-bold text-ink leading-[1.24]">
+                        نكهة البحر على جمر الفحم.. كما لم تذقها من قبل
+                    </h1>
+
+                    <p class="text-stoneMuted text-base sm:text-lg leading-relaxed max-w-lg font-normal">
+                        في قلب الفنيدق، يلتقي صيد البحر اليومي بجمر الفحم الهادئ. نُعد لكم <span class="text-ink font-semibold">سمك فوق الفحم</span>، كباب وزاني متبّل بتقاليد الشمال، ومأكولات متنوعة تُقدّم بكل حفاوة وصدق.
+                    </p>
+
+                    <!-- Strong CTAs -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <a href="#menu" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-terracotta text-linen hover:bg-terracottaDark text-sm font-semibold shadow-sm transition-colors">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                            <span>تصفح القائمة واطلب الآن</span>
+                        </a>
+                        <a href="tel:0662049159" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-ink text-ink hover:bg-ink hover:text-linen text-sm font-medium transition-colors" dir="ltr">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>06 62 04 91 59</span>
+                        </a>
+                    </div>
+
+                    <!-- Crisp Trust Badges Row -->
+                    <div class="pt-5 border-t border-hairline grid grid-cols-3 gap-3 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="text-terracotta font-bold text-sm">★ 4.3</span>
+                            <span class="text-stoneMuted leading-tight">تقييم الزوار<br>(12 مراجعة)</span>
+                        </div>
+                        <div class="flex items-center gap-2 border-r border-hairline pr-3">
+                            <i data-lucide="clock" class="w-4 h-4 text-olive shrink-0"></i>
+                            <span class="text-stoneMuted leading-tight">ساهرون حتى<br>2:00 صباحاً</span>
+                        </div>
+                        <div class="flex items-center gap-2 border-r border-hairline pr-3">
+                            <i data-lucide="bike" class="w-4 h-4 text-terracotta shrink-0"></i>
+                            <span class="text-stoneMuted leading-tight">توصيل وسفري<br>وجلوس داخلي</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left Column: Dramatic Layered Hero Photography Showcase with Floating 3D Insets -->
+                <div class="lg:col-span-7 relative tilt-3d-wrapper pt-4 pb-10 sm:py-8">
+                    <!-- Main Large Charcoal Fish Showcase Image -->
+                    <div class="relative z-10 w-full sm:w-[88%] mr-auto tilt-3d-card shadow-2xl border-4 border-linen bg-paper">
+                        <div class="aspect-[4/3] sm:aspect-[16/11] overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=85"
+                                 onerror="this.src='https://placehold.co/960x660/EBE4D8/1C1917?text=Grilled+Fish'"
+                                 alt="سمك فوق الفحم - مطعم أحمد الوزاني"
+                                 class="w-full h-full object-cover scale-[1.02] hover:scale-105 transition-transform duration-700">
+                            <!-- Subtle bottom editorial gradient caption -->
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent p-5 flex items-end justify-between">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 bg-terracotta text-linen text-[10px] font-bold tracking-wider mb-1">طبقنا المميز</span>
+                                    <p class="font-editorial text-xl sm:text-2xl font-bold text-linen">سمك فوق الفحم</p>
+                                </div>
+                                <span class="text-linen/90 text-xs font-medium">صيد يومي · الفنيدق</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vintage Rotating Stamp Badge -->
+                    <div class="hidden sm:flex items-center justify-center absolute -top-2 right-6 lg:right-10 z-30 w-24 h-24 rounded-full bg-linen border-2 border-terracotta/60 shadow-lg">
+                        <svg viewBox="0 0 100 100" class="w-full h-full stamp-ring">
+                            <defs>
+                                <path id="stampPath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                            </defs>
+                            <text fill="#9A3412" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">
+                                <textPath href="#stampPath" startOffset="0%">الأصالة على الفحم • الفنيدق • مطعم أحمد الوزاني •</textPath>
+                            </text>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="flame" class="w-6 h-6 text-terracotta"></i>
+                        </div>
+                    </div>
+
+                    <!-- Floating Inset Photo 1: Sizzling Kebab Skewers -->
+                    <div class="hidden sm:block absolute -bottom-2 right-0 lg:right-2 z-20 w-44 md:w-52 tilt-3d-card float-inset shadow-xl border-4 border-linen bg-paper" style="--base-rot: 3deg;">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80"
+                                 onerror="this.src='https://placehold.co/400x300/EBE4D8/1C1917?text=Kebab'"
+                                 alt="كباب وزاني مشوي"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <p class="py-1.5 px-2 text-center text-[11px] font-semibold text-ink bg-linen">كباب وزاني على الجمر</p>
+                    </div>
+
+                    <!-- Floating Inset Photo 2: Fresh Moroccan Seafood Platter -->
+                    <div class="hidden sm:block absolute -bottom-6 left-4 lg:left-6 z-20 w-40 md:w-48 tilt-3d-card float-inset-delayed shadow-xl border-4 border-linen bg-paper" style="--base-rot: -3deg;">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80"
+                                 onerror="this.src='https://placehold.co/400x300/EBE4D8/1C1917?text=Seafood'"
+                                 alt="تشكيلة فواكه البحر"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <p class="py-1.5 px-2 text-center text-[11px] font-semibold text-ink bg-linen">صيد البحر الطازج</p>
+                    </div>
+
+                    <!-- Mobile Compact Inset Pair -->
+                    <div class="grid grid-cols-2 gap-3 mt-3 sm:hidden">
+                        <div class="border-2 border-linen shadow-md bg-paper overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=500&q=80"
+                                 onerror="this.src='https://placehold.co/400x300/EBE4D8/1C1917?text=Kebab'"
+                                 alt="كباب وزاني" class="w-full h-28 object-cover">
+                            <p class="py-1 text-center text-[11px] font-semibold text-ink">كباب وزاني</p>
+                        </div>
+                        <div class="border-2 border-linen shadow-md bg-paper overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80"
+                                 onerror="this.src='https://placehold.co/400x300/EBE4D8/1C1917?text=Seafood'"
+                                 alt="صيد البحر الطازج" class="w-full h-28 object-cover">
+                            <p class="py-1 text-center text-[11px] font-semibold text-ink">صيد البحر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. PHOTO-RICH DIGITAL MENU ==================== -->
+    <section id="menu" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-24">
+        <!-- Section Heading -->
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal-item">
+            <span class="text-xs font-semibold text-terracotta tracking-widest">قائمة الطعام الرقمية</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-ink mt-2">أشهى الأطباق مع صور حقيقية</h2>
+            <p class="text-stoneMuted text-sm sm:text-base mt-3">
+                كل طبق يُحضّر طازجاً على الفحم عند الطلب. اضغط على «+ أضف» لتجهيز لائحة طلبك وإرسالها مباشرة عبر واتساب.
+            </p>
+            <div class="w-24 h-px bg-terracotta mx-auto mt-6 hairline-reveal"></div>
+        </div>
+
+        <!-- Underlined Filter Tabs with Sliding Indicator -->
+        <div class="relative flex items-center justify-start md:justify-center gap-6 sm:gap-9 border-b border-hairline mb-12 overflow-x-auto pb-0.5" id="menu-tabs-bar">
+            <button onclick="filterMenu('all', this)" data-category="all" class="editorial-tab active shrink-0 pb-3.5 text-sm font-semibold">
+                الكل
+            </button>
+            <button onclick="filterMenu('fish', this)" data-category="fish" class="editorial-tab shrink-0 pb-3.5 text-sm font-semibold">
+                الأسماك على الفحم
+            </button>
+            <button onclick="filterMenu('grill', this)" data-category="grill" class="editorial-tab shrink-0 pb-3.5 text-sm font-semibold">
+                كباب ومشويات
+            </button>
+            <button onclick="filterMenu('salads', this)" data-category="salads" class="editorial-tab shrink-0 pb-3.5 text-sm font-semibold">
+                مقبلات وسلطات
+            </button>
+            <button onclick="filterMenu('drinks', this)" data-category="drinks" class="editorial-tab shrink-0 pb-3.5 text-sm font-semibold">
+                مشروبات
+            </button>
+            <!-- Sliding Terracotta Underline -->
+            <div id="tab-sliding-indicator"></div>
+        </div>
+
+        <!-- Photo-Rich Print Menu Grid Container -->
+        <div id="menu-list" class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-5">
+            <!-- Dynamically rendered via JavaScript -->
+        </div>
+
+        <!-- Editorial Note below menu -->
+        <div class="mt-14 pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stoneMuted">
+            <p>* جميع الأسعار بالدرهم المغربي (د.م)، وتختلف تشكيلة الأسماك يومياً حسب صيد مرسى الفنيدق.</p>
+            <button onclick="toggleCart()" class="inline-flex items-center gap-1.5 text-terracotta font-bold hover:underline underline-offset-4">
+                <span>مراجعة سلة الطلب وإرسالها عبر واتساب</span>
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SIGNATURE CHARCOAL HIGHLIGHT BAND (لماذا يختارنا الزوار) ==================== -->
+    <section id="why-us" class="relative bg-ink text-linen py-20 lg:py-24 overflow-hidden">
+        <!-- Ambient Charcoal Ember Field -->
+        <div class="ember-field" id="ember-field"></div>
+
+        <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Feature Photo -->
+                <div class="lg:col-span-5 reveal-item tilt-3d-wrapper">
+                    <div class="tilt-3d-card border border-linen/15 p-2 bg-ink/60 shadow-2xl">
+                        <div class="aspect-[4/5] overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85"
+                                 onerror="this.src='https://placehold.co/600x750/292524/F4EFE6?text=Charcoal+Grill'"
+                                 alt="الشواء على الفحم الطبيعي"
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                            <div class="absolute bottom-4 right-4 left-4 bg-ink/85 backdrop-blur-sm border border-linen/15 p-4">
+                                <p class="text-[11px] text-terracotta font-bold mb-1">رأي الزوار · مرشد محلي</p>
+                                <p class="font-editorial text-lg text-linen leading-snug">
+                                    "المكان مقبول ومناسب للعشاء المتأخر، والأجواء هادئة والخدمة سريعة حتى الساعة 2 صباحاً."
+                                </p>
+                                <p class="text-[11px] text-linen/60 mt-1.5">— elfadili Abdou (11 مراجعة · 103 صور)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narrative & 3 Pillar Cards -->
+                <div class="lg:col-span-7 space-y-8 reveal-item">
+                    <div class="space-y-3">
+                        <span class="text-xs font-semibold text-terracotta tracking-widest">لماذا يختارنا الزوار</span>
+                        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-linen leading-tight">
+                            سرّ الطعم الأصيل: صيد اليوم وجمر الفحم الهادئ
+                        </h2>
+                        <p class="text-linen/75 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            في مطعم أحمد الوزاني بالفنيدق، لا نستعمل طرقاً مختصرة. نختار السمك الطازج كل صباح، ونشويه أمامكم على الفحم الطبيعي لنحافظ على الطراوة والنكهة البحرية الأصيلة.
+                        </p>
+                    </div>
+
+                    <!-- 3 Visual Pillar Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-linen/5 border border-linen/15 p-5 space-y-3 hover:border-terracotta/70 transition-colors">
+                            <div class="w-10 h-10 bg-terracotta/20 text-terracotta flex items-center justify-center border border-terracotta/30">
+                                <i data-lucide="flame" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-editorial text-xl font-bold text-linen">فحم طبيعي 100%</h3>
+                            <p class="text-xs text-linen/70 leading-relaxed">
+                                شواء تقليدي على جمر طبيعي يمنح السمك والكباب نكهة مدخّنة لا تُقاوم.
+                            </p>
+                        </div>
+
+                        <div class="bg-linen/5 border border-linen/15 p-5 space-y-3 hover:border-terracotta/70 transition-colors">
+                            <div class="w-10 h-10 bg-terracotta/20 text-terracotta flex items-center justify-center border border-terracotta/30">
+                                <i data-lucide="waves" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-editorial text-xl font-bold text-linen">صيد يومي من الفنيدق</h3>
+                            <p class="text-xs text-linen/70 leading-relaxed">
+                                أسماك طازجة تصل يومياً من ساحل الشمال، متبلة بشرمولة بسيطة وأصيلة.
+                            </p>
+                        </div>
+
+                        <div class="bg-linen/5 border border-linen/15 p-5 space-y-3 hover:border-terracotta/70 transition-colors">
+                            <div class="w-10 h-10 bg-terracotta/20 text-terracotta flex items-center justify-center border border-terracotta/30">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-editorial text-xl font-bold text-linen">جلسة عائلية دافئة</h3>
+                            <p class="text-xs text-linen/70 leading-relaxed">
+                                ترحيب دافئ بالعائلات والأصدقاء مع خدمة سفري وتوصيل سريع داخل المدينة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. RICH PHOTO GALLERY WITH FILTER & LIGHTBOX ==================== -->
+    <section id="gallery" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-item">
+            <div>
+                <span class="text-xs font-semibold text-terracotta tracking-widest">معرض الصور</span>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-ink mt-1">أجواء المطعم وأطباقنا</h2>
+                <p class="text-stoneMuted text-sm mt-2">اضغط على أي صورة لعرضها بالحجم الكامل واستكشاف تفاصيل مطعمنا.</p>
+            </div>
+
+            <!-- Interactive Gallery Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="filterGallery('all', this)" class="gallery-pill px-4 py-2 text-xs font-semibold border border-terracotta bg-terracotta text-linen transition-colors">الكل</button>
+                <button onclick="filterGallery('food', this)" class="gallery-pill px-4 py-2 text-xs font-semibold border border-hairline bg-paper/50 text-stoneMuted hover:text-ink transition-colors">الأطعمة</button>
+                <button onclick="filterGallery('kebab', this)" class="gallery-pill px-4 py-2 text-xs font-semibold border border-hairline bg-paper/50 text-stoneMuted hover:text-ink transition-colors">الكباب</button>
+                <button onclick="filterGallery('atmosphere', this)" class="gallery-pill px-4 py-2 text-xs font-semibold border border-hairline bg-paper/50 text-stoneMuted hover:text-ink transition-colors">الأجواء</button>
+            </div>
+        </div>
+
+        <!-- Bento / Masonry Photo Grid (8+ High-Res Photos) -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[220px]">
+            <!-- Dynamically populated via JS for clean filtering + Lightbox -->
+        </div>
+    </section>
+
+    <!-- ==================== 6. CLEAN EDITORIAL FOOTER & LOCATION ==================== -->
+    <footer id="contact" class="border-t border-hairline bg-paper/70 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-hairline">
+                <!-- Brand Column -->
+                <div class="md:col-span-5 space-y-4">
+                    <h3 class="font-editorial text-3xl font-bold text-ink">مطعم أحمد الوزاني</h3>
+                    <p class="text-sm text-stoneMuted leading-relaxed max-w-sm">
+                        سمك فوق الفحم، كباب ومشاوي تقليدية، ومأكولات متنوعة. نرحب بكم للجلوس داخل المكان، الطعام السفري، وخدمة التوصيل يومياً في الفنيدق.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <span class="px-2.5 py-1 bg-linen border border-hairline text-xs font-medium text-ink">★ 4.3 (12 مراجعة)</span>
+                        <span class="px-2.5 py-1 bg-linen border border-hairline text-xs font-medium text-olive">مفتوح حتى 2:00 ص</span>
+                    </div>
+                </div>
+
+                <!-- Details Column -->
+                <div class="md:col-span-4 space-y-4 text-sm">
+                    <div>
+                        <p class="text-[11px] font-semibold text-stoneMuted uppercase tracking-wider mb-1">العنوان</p>
+                        <p class="text-ink font-medium" dir="ltr" style="text-align: right;">RJPV+732، الفنيدق، المغرب</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-semibold text-stoneMuted uppercase tracking-wider mb-1">أوقات العمل</p>
+                        <p class="text-ink font-medium">مفتوح يومياً · يغلق عند الساعة 2:00 ص</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-semibold text-stoneMuted uppercase tracking-wider mb-1">الهاتف / واتساب</p>
+                        <a href="tel:0662049159" class="text-terracotta font-bold hover:underline" dir="ltr">06 62 04 91 59</a>
+                    </div>
+                </div>
+
+                <!-- Directions Column -->
+                <div class="md:col-span-3 flex flex-col justify-between items-start md:items-end gap-4">
+                    <a href="https://www.google.com/maps/search/?api=1&query=RJPV%2B732+Fnideq+Morocco" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-3 bg-ink text-linen hover:bg-terracotta text-xs font-semibold transition-colors">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>الاتجاهات عبر Google Maps</span>
+                    </a>
+                    <a href="https://wa.me/212662049159?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A3%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%88%D8%B2%D8%A7%D9%86%D9%8A%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B7%D9%84%D8%A8." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-3 border border-terracotta text-terracotta hover:bg-terracotta hover:text-linen text-xs font-semibold transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>تواصل مباشر عبر واتساب</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stoneMuted">
+                <p>© 2026 مطعم أحمد الوزاني — الفنيدق. جميع الحقوق محفوظة.</p>
+                <p>جلوس داخلي · طعام سفري · خدمة التوصيل</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FULL-SCREEN LIGHTBOX MODAL ==================== -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[70] bg-ink/95 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-8">
+        <button onclick="closeLightbox()" class="absolute top-5 left-5 p-2.5 bg-linen/10 hover:bg-terracotta text-linen transition-colors" aria-label="إغلاق الصورة">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div onclick="event.stopPropagation()" class="max-w-4xl w-full space-y-3 text-center">
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain border border-linen/20 bg-ink">
+            <p id="lightbox-caption" class="font-editorial text-xl text-linen"></p>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OUT EDITORIAL CART DRAWER ==================== -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-ink/45 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-linen border-r border-hairline z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- Header -->
+        <div class="px-6 py-5 border-b border-hairline flex items-center justify-between">
+            <div>
+                <h3 class="font-editorial text-2xl font-bold text-ink">لائحة طلبك</h3>
+                <p class="text-[11px] text-stoneMuted">مطعم أحمد الوزاني · الفنيدق</p>
+            </div>
+            <button onclick="toggleCart()" class="p-2 text-stoneMuted hover:text-ink transition-colors" aria-label="إغلاق">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Checkout Footer -->
+        <div class="p-6 border-t border-hairline bg-paper/60 space-y-4">
+            <!-- Service Type -->
+            <div>
+                <p class="text-[11px] font-semibold text-stoneMuted mb-2">طريقة الخدمة</p>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="setOrderType('خدمة التوصيل')" data-type="خدمة التوصيل" class="order-type-btn py-2 px-1 text-[11px] font-medium border border-terracotta bg-terracotta text-linen transition-colors">
+                        خدمة التوصيل
+                    </button>
+                    <button type="button" onclick="setOrderType('طعام سفري')" data-type="طعام سفري" class="order-type-btn py-2 px-1 text-[11px] font-medium border border-hairline bg-linen text-stoneMuted hover:text-ink transition-colors">
+                        طعام سفري
+                    </button>
+                    <button type="button" onclick="setOrderType('الجلوس داخل المكان')" data-type="الجلوس داخل المكان" class="order-type-btn py-2 px-1 text-[11px] font-medium border border-hairline bg-linen text-stoneMuted hover:text-ink transition-colors">
+                        داخل المكان
+                    </button>
+                </div>
+            </div>
+
+            <!-- Customer Inputs -->
+            <div class="space-y-2.5">
+                <input id="customer-name" type="text" placeholder="الاسم (اختياري)" class="w-full px-3.5 py-2.5 bg-linen border border-hairline text-xs text-ink placeholder-stoneMuted focus:outline-none focus:border-terracotta">
+                <input id="customer-notes" type="text" placeholder="العنوان أو ملاحظات للطاولة (اختياري)" class="w-full px-3.5 py-2.5 bg-linen border border-hairline text-xs text-ink placeholder-stoneMuted focus:outline-none focus:border-terracotta">
+            </div>
+
+            <!-- Total -->
+            <div class="flex items-baseline justify-between pt-2 border-t border-hairline">
+                <span class="text-xs font-medium text-stoneMuted">المجموع التقديري</span>
+                <span id="cart-total-price" class="font-editorial text-2xl font-bold text-ink">0 د.م</span>
+            </div>
+
+            <!-- WhatsApp Order Button -->
+            <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 bg-terracotta hover:bg-terracottaDark text-linen text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>إرسال الطلب عبر واتساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 bg-ink text-linen text-xs font-medium hidden items-center gap-2.5 shadow-xl border border-linen/10">
+        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+        <span id="toast-message">تمت الإضافة إلى الطلب</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+    <script>
+        // Rich Photo-Backed Menu Data (14 Dishes across 4 Main Categories)
+        const menuItems = [
+            // الأسماك على الفحم
+            { id: 1, category: 'fish', name: 'ساردين مشوي على الفحم', desc: 'ساردين طازج من ساحل الفنيدق مع شرمولة خفيفة وليمون.', price: 35, img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80' },
+            { id: 2, category: 'fish', name: 'دنيس / روبال فوق الفحم', desc: 'سمك كامل مشوي على جمر هادئ، يُقدم مع سلطة وخبز.', price: 85, img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=400&q=80' },
+            { id: 3, category: 'fish', name: 'قمرون مشوي بالثوم', desc: 'قمرون طازج متبل بالثوم والبقدونس وزيت الزيتون البكر.', price: 95, img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=400&q=80' },
+            { id: 4, category: 'fish', name: 'سمك متنوع مشكل', desc: 'صحن للمشاركة يضم تشكيلة صيد اليوم المشوي على الفحم.', price: 165, img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=400&q=80' },
+
+            // كباب ومشويات
+            { id: 5, category: 'grill', name: 'كباب وزاني خاص', desc: 'تتبيلة الدار الخاصة، يُشوى على الفحم ويُقدم ساخناً.', price: 65, img: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=400&q=80' },
+            { id: 6, category: 'grill', name: 'قطبان لحم على الجمر', desc: 'أسياخ لحم طري متبلة بالبصل والتوابل الشمالية.', price: 55, img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=80' },
+            { id: 7, category: 'grill', name: 'قطبان دجاج متبل', desc: 'صدر دجاج منقوع بالأعشاب والليمون ومشوي بعناية.', price: 45, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80' },
+            { id: 8, category: 'grill', name: 'كفتة بلدية فوق الفحم', desc: 'كفتة مفرومة يومياً مع البقدونس والكمون والبصل.', price: 45, img: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=400&q=80' },
+
+            // مقبلات وسلطات
+            { id: 9, category: 'salads', name: 'سلطة مغربية طازجة', desc: 'طماطم، خيار، بصل وزيت زيتون بكر مع رشة كمون.', price: 20, img: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=400&q=80' },
+            { id: 10, category: 'salads', name: 'زعلوك وتكتوكة تقليدية', desc: 'باذنجان وفلفل مشوي مع طماطم مطهوة ببطء وزيت الزيتون.', price: 25, img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80' },
+            { id: 11, category: 'salads', name: 'بطاطس مقلية مقرمشة', desc: 'تُقدم ساخنة كطبق جانبي مع صلصات الدار.', price: 15, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80' },
+
+            // مشروبات
+            { id: 12, category: 'drinks', name: 'براد أتاي بالنعناع', desc: 'شاي مغربي أصيل منعش بالنعناع الطازج.', price: 15, img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=400&q=80' },
+            { id: 13, category: 'drinks', name: 'عصير برتقال طبيعي', desc: 'معصور طازجاً عند الطلب بدون إضافات.', price: 18, img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=400&q=80' },
+            { id: 14, category: 'drinks', name: 'مشروبات غازية وماء', desc: 'تشكيلة باردة ومنعشة مرافقة للمشاوي.', price: 10, img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400&q=80' }
+        ];
+
+        // Rich Magazine-Style Gallery Photos (8 High-Res Photos)
+        const galleryItems = [
+            { id: 1, category: 'food', title: 'سمك فوق الفحم — طبقنا المميز', span: 'sm:col-span-2 lg:col-span-2 lg:row-span-2', img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1000&q=85' },
+            { id: 2, category: 'kebab', title: 'كباب وزاني مشوي على الجمر', span: 'lg:col-span-1', img: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=700&q=80' },
+            { id: 3, category: 'atmosphere', title: 'أجواء دافئة للجلوس داخل المكان', span: 'lg:col-span-1', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80' },
+            { id: 4, category: 'food', title: 'فواكه البحر وقمرون مشوي', span: 'lg:col-span-1', img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=700&q=80' },
+            { id: 5, category: 'kebab', title: 'شواء تقليدي على فحم طبيعي', span: 'lg:col-span-1', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80' },
+            { id: 6, category: 'atmosphere', title: 'شاي مغربي بالنعناع بعد العشاء', span: 'lg:col-span-2', img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=80' },
+            { id: 7, category: 'kebab', title: 'تشكيلة مشويات مشكلة للعائلة', span: 'lg:col-span-1', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80' },
+            { id: 8, category: 'atmosphere', title: 'جلسات مسائية مريحة حتى 2:00 ص', span: 'lg:col-span-1', img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80' }
+        ];
+
+        let cart = [];
+        let orderType = 'خدمة التوصيل';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderMenu('all');
+            renderGallery('all');
+            updateCartUI();
+            initScrollReveal();
+            init3DTilt();
+            initEmbers();
+
+            // Position sliding indicator on active menu tab
+            const activeTab = document.querySelector('.editorial-tab.active');
+            if (activeTab) moveTabIndicator(activeTab);
+            window.addEventListener('resize', () => {
+                const current = document.querySelector('.editorial-tab.active');
+                if (current) moveTabIndicator(current);
+            });
+        });
+
+        /* Render Photo-Rich Menu */
+        function renderMenu(category) {
+            const container = document.getElementById('menu-list');
+            const items = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+
+            container.innerHTML = items.map(item => `
+                <article class="menu-item-3d flex items-center gap-4 group">
+                    <!-- Thumbnail Photo -->
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 overflow-hidden border border-hairline bg-paper">
+                        <img src="${item.img}"
+                             onerror="this.src='https://placehold.co/200x200/EBE4D8/1C1917?text=Dish'"
+                             alt="${item.name}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <!-- Details & Dotted Leader -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-baseline w-full">
+                            <h3 class="font-editorial text-lg sm:text-xl font-bold text-ink group-hover:text-terracotta transition-colors truncate">
+                                ${item.name}
+                            </h3>
+                            <span class="dotted-leader hidden sm:block"></span>
+                            <span class="text-sm font-bold text-terracotta shrink-0 mr-2 sm:mr-0">
+                                ${item.price} د.م
+                            </span>
+                        </div>
+                        <p class="text-xs text-stoneMuted leading-relaxed mt-1 line-clamp-2">
+                            ${item.desc}
+                        </p>
+                        <div class="mt-2.5 flex items-center justify-end">
+                            <button onclick="addToCart(${item.id})" class="inline-flex items-center gap-1 text-[11px] font-semibold px-3 py-1 border border-ink/25 bg-linen text-ink hover:bg-terracotta hover:border-terracotta hover:text-linen transition-colors">
+                                + أضف للطلب
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterMenu(category, btnEl) {
+            document.querySelectorAll('.editorial-tab').forEach(btn => btn.classList.remove('active'));
+            btnEl.classList.add('active');
+            moveTabIndicator(btnEl);
+            renderMenu(category);
+        }
+
+        function moveTabIndicator(el) {
+            const indicator = document.getElementById('tab-sliding-indicator');
+            if (!indicator || !el) return;
+            indicator.style.width = `${el.offsetWidth}px`;
+            indicator.style.transform = `translateX(${el.offsetLeft}px)`;
+        }
+
+        /* Render Filterable Masonry/Bento Gallery */
+        function renderGallery(filter) {
+            const grid = document.getElementById('gallery-grid');
+            const items = filter === 'all' ? galleryItems : galleryItems.filter(i => i.category === filter);
+
+            grid.innerHTML = items.map(item => `
+                <button onclick="openLightbox('${item.img}', '${item.title}')"
+                        class="group relative overflow-hidden border border-hairline bg-paper text-right ${filter === 'all' ? item.span : 'col-span-1'} tilt-3d-card focus:outline-none">
+                    <img src="${item.img}"
+                         onerror="this.src='https://placehold.co/600x450/EBE4D8/1C1917?text=Gallery'"
+                         alt="${item.title}"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="font-editorial text-lg text-linen font-bold">${item.title}</span>
+                            <span class="w-8 h-8 rounded-full bg-linen/20 text-linen flex items-center justify-center backdrop-blur-sm">
+                                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+            lucide.createIcons();
+            init3DTilt();
+        }
+
+        function filterGallery(filter, btnEl) {
+            document.querySelectorAll('.gallery-pill').forEach(pill => {
+                pill.className = 'gallery-pill px-4 py-2 text-xs font-semibold border border-hairline bg-paper/50 text-stoneMuted hover:text-ink transition-colors';
+            });
+            btnEl.className = 'gallery-pill px-4 py-2 text-xs font-semibold border border-terracotta bg-terracotta text-linen transition-colors';
+            renderGallery(filter);
+        }
+
+        /* Lightbox Functions */
+        function openLightbox(src, title) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = title;
+            lb.classList.add('lightbox-open');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('lightbox-open');
+        }
+
+        /* Scroll-Reveal Observer */
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-item, .hairline-reveal').forEach(el => observer.observe(el));
+        }
+
+        /* Lightweight 3D Mouse Tilt Effect */
+        function init3DTilt() {
+            if (window.matchMedia('(hover: none)').matches) return;
+            document.querySelectorAll('.tilt-3d-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width;
+                    const y = (e.clientY - rect.top) / rect.height;
+                    const rotateY = (x - 0.5) * 6;
+                    const rotateX = (0.5 - y) * 6;
+                    card.style.setProperty('--glare-x', `${x * 100}%`);
+                    card.style.setProperty('--glare-y', `${y * 100}%`);
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        /* Ambient Floating Charcoal Embers */
+        function initEmbers() {
+            const field = document.getElementById('ember-field');
+            if (!field) return;
+            for (let i = 0; i < 16; i++) {
+                const ember = document.createElement('span');
+                ember.className = 'ember';
+                ember.style.left = `${Math.random() * 100}%`;
+                ember.style.setProperty('--dur', `${7 + Math.random() * 7}s`);
+                ember.style.setProperty('--delay', `${Math.random() * 6}s`);
+                ember.style.setProperty('--drift', `${(Math.random() - 0.5) * 50}px`);
+                field.appendChild(ember);
+            }
+        }
+
+        /* Cart Logic */
+        function addToCart(id) {
+            const item = menuItems.find(p => p.id === id);
+            const existing = cart.find(p => p.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+
+            const badge = document.getElementById('nav-cart-count');
+            badge.classList.remove('cart-pop');
+            void badge.offsetWidth;
+            badge.classList.add('cart-pop');
+
+            showToast(`تمت إضافة "${item.name}"`);
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(p => p.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(p => p.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, i) => sum + i.qty, 0);
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            document.getElementById('nav-cart-count').textContent = count;
+            document.getElementById('cart-total-price').textContent = `${total} د.م`;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16 text-stoneMuted">
+                        <p class="font-editorial text-xl text-ink mb-1">اللائحة فارغة</p>
+                        <p class="text-xs">أضف أطباقك المفضلة من القائمة لبدء الطلب.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 pb-4 border-b border-hairline">
+                    <img src="${item.img}" alt="${item.name}" class="w-12 h-12 object-cover border border-hairline shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-editorial text-base font-bold text-ink truncate">${item.name}</h4>
+                        <p class="text-xs text-terracotta font-semibold">${item.price * item.qty} د.م</p>
+                    </div>
+                    <div class="flex items-center border border-hairline">
+                        <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-ink hover:text-terracotta transition-colors" aria-label="إنقاص">−</button>
+                        <span class="w-7 text-center text-xs font-semibold text-ink">${item.qty}</span>
+                        <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-ink hover:text-terracotta transition-colors" aria-label="زيادة">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('-translate-x-full');
+                }, 10);
+            } else {
+                drawer.classList.add('-translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function setOrderType(type) {
+            orderType = type;
+            document.querySelectorAll('.order-type-btn').forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.className = 'order-type-btn py-2 px-1 text-[11px] font-medium border border-terracotta bg-terracotta text-linen transition-colors';
+                } else {
+                    btn.className = 'order-type-btn py-2 px-1 text-[11px] font-medium border border-hairline bg-linen text-stoneMuted hover:text-ink transition-colors';
+                }
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2200);
+        }
+
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) {
+                showToast('الرجاء إضافة طبق واحد على الأقل');
+                return;
+            }
+
+            const name = document.getElementById('customer-name').value.trim();
+            const notes = document.getElementById('customer-notes').value.trim();
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            let message = `السلام عليكم، أود تقديم طلب من مطعم أحمد الوزاني:\n`;
+            message += `الخدمة: ${orderType}\n`;
+            if (name) message += `الاسم: ${name}\n`;
+            if (notes) message += `ملاحظات / العنوان: ${notes}\n`;
+            message += `\nالأصناف:\n`;
+            cart.forEach(item => {
+                message += `- ${item.name} (${item.qty}×) = ${item.price * item.qty} د.م\n`;
+            });
+            message += `\nالمجموع التقديري: ${total} د.م`;
+
+            window.open(`https://wa.me/212662049159?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
